@@ -20,6 +20,11 @@ Note: there are currently no `*.spec.ts` files in `src/`, so `npm test` runs an 
 
 Husky + lint-staged run `prettier --write` on staged `*.{ts,html,css,json,md}` files at commit time.
 
+## Testing
+
+- The project should contain Playwright tests (E2E/API tests live under `tests/`, config in `playwright.config.ts`).
+- The project should also contain API tests.
+
 ## Architecture
 
 Standalone-components Angular 18 app (no NgModules). Bootstrapped from `src/main.ts` via `appConfig` in `src/app/app.config.ts`, with routes lazy-loaded from `src/app/app.routes.ts` using `loadComponent`/`loadChildren`.

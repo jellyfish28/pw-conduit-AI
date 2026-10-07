@@ -20,7 +20,7 @@ test.describe("Article creation", () => {
     });
     const tagsInput = page.getByRole("textbox", { name: "Enter tags" });
     const publishButton = page.getByRole("button", {
-      name: "Publish Article1/",
+      name: "Publish Article",
     });
 
     await newArticleLink.click();
