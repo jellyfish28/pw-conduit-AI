@@ -12,4 +12,10 @@ export class HeaderComponent {
     await this.page.getByRole("link", { name: "Home" }).click();
     await expect(this.page).toHaveURL("/");
   }
+
+  async navigateToSignIn() {
+    const signInLink = this.page.getByRole("link", { name: " Sign in " });
+    await signInLink.click();
+    await expect(this.page).toHaveURL("/login");
+  }
 }
