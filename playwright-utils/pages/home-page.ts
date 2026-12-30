@@ -3,6 +3,10 @@ import { type Page, expect } from "@playwright/test";
 export class HomePage {
   constructor(private page: Page) {}
 
+  private get firstArticle() {
+    return this.page.locator("app-article-preview").first();
+  }
+
   async openGlobalFeed() {
     await this.page.getByText("Global Feed").click();
     await expect(this.page.getByText("Global Feed")).toHaveClass(/active/);
@@ -24,13 +28,16 @@ export class HomePage {
   }
 
   async openFirstArticleFromFeed(): Promise<string> {
-    const firstArticleHeading = this.page
-      .getByRole("heading", { level: 1 })
-      .first();
+    const firstArticleHeading = this.firstArticle.getByRole("heading");
     await expect(firstArticleHeading).toBeVisible();
     const articleTitleValue = (await firstArticleHeading.textContent())!.trim();
     await firstArticleHeading.click();
     await expect(this.page).toHaveURL(/\/article\//);
     return articleTitleValue;
+  }
+
+  async likeFirstArticle() {
+    await this.firstArticle.locator("app-favorite-button").click();
+    await expect(this.page).toHaveURL("/register");
   }
 }
