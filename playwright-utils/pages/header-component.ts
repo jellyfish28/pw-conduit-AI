@@ -18,4 +18,10 @@ export class HeaderComponent {
     await signInLink.click();
     await expect(this.page).toHaveURL("/login");
   }
+
+  async expectUserSignedIn(userName: string) {
+    await expect(
+      this.page.getByRole("navigation").getByRole("link", { name: userName }),
+    ).toBeVisible();
+  }
 }
