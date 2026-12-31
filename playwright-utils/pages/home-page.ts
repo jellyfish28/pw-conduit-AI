@@ -1,10 +1,10 @@
-import { type Page, expect } from "@playwright/test";
+import { type Locator, type Page, expect } from "@playwright/test";
 
 export class HomePage {
-  constructor(private page: Page) {}
+  private readonly firstArticle: Locator;
 
-  private get firstArticle() {
-    return this.page.locator("app-article-preview").first();
+  constructor(private page: Page) {
+    this.firstArticle = this.page.locator("app-article-preview").first();
   }
 
   async openGlobalFeed() {
